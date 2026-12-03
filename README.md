@@ -88,9 +88,9 @@ The tests above can miss a couple of important cases. An HGT event deep in the t
 
 ## Installation
 
-The simplest way to run this script is to use Conda as follows. 
+The simplest way to run this script is to build it with Cargo as follows. 
 
-Install mamba if you don't already have it: https://github.com/conda-forge/miniforge#install
+Install Rust if you don't already have it: https://rustup.rs
 
 Download the latest release and go into the folder (the third line checks out the most recent tagged release, rather than whatever is being worked on):
 
@@ -100,33 +100,32 @@ cd locusmasker
 git checkout $(git describe --tags --abbrev=0 origin/main)
 ```
 
-Create the conda environment and activate it:
+Build it:
 
 ```
-mamba env create -f environment.yml
-mamba activate locusmasker
+cargo build --release
 ```
 
-If you prefer to do it another way, the requirements for the script are in the `environment.yml` file.
+This leaves the program at `target/release/locusmasker`.
 
 ## Running the script
 
 You need to tell the script where the alignment is, whether it's DNA or amino acids, and where to put the output. If you have a nexus file with a SETS block (example filename here is `alignment.nex`): 
 
 ```
-python locusmasker.py --aln alignment.nex --datatype dna --out scan
+./target/release/locusmasker --aln alignment.nex --datatype dna --out scan
 ```
 
 If you have a nexus file with no SETS block, or a FASTA or PHYLIP alignment, and a partitions file:
 
 ```
-python locusmasker.py --aln alignment.fasta --partitions partitions.txt --datatype dna --out scan
+./target/release/locusmasker --aln alignment.fasta --partitions partitions.txt --datatype dna --out scan
 ```
 
 Big datasets take a while. Give the script more threads and it will use them:
 
 ```
-python locusmasker.py --aln alignment.nex --datatype dna --out scan --threads 0
+./target/release/locusmasker --aln alignment.nex --datatype dna --out scan --threads 0
 ```
 
 All of the options are listed below. The defaults are sensible, and most people will only ever need the first four.
